@@ -1,0 +1,270 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2411 >>
+stream
+BT
+/F1 12 Tf
+14 TL
+1 0 0 1 50 790 Tm (Learners Laravel App Fundamentals) Tj
+1 0 0 1 50 774 Tm () Tj
+1 0 0 1 50 758 Tm (The most important "fundamentals" in your app are the lines that show the Laravel flow:) Tj
+1 0 0 1 50 742 Tm () Tj
+1 0 0 1 50 726 Tm (route -> controller -> model -> database -> view -> auth) Tj
+1 0 0 1 50 710 Tm () Tj
+1 0 0 1 50 694 Tm (Here are the best places in your own code to study.) Tj
+1 0 0 1 50 678 Tm () Tj
+1 0 0 1 50 662 Tm (1. Routes: where the app starts) Tj
+1 0 0 1 50 646 Tm () Tj
+1 0 0 1 50 630 Tm (Look at routes/web.php lines 14 and 21.) Tj
+1 0 0 1 50 614 Tm () Tj
+1 0 0 1 50 598 Tm (Route::middleware\('auth'\)->group\(function \(\) {) Tj
+1 0 0 1 50 582 Tm (    Route::resource\('students', StudentController::class\);) Tj
+1 0 0 1 50 566 Tm (}\);) Tj
+1 0 0 1 50 550 Tm () Tj
+1 0 0 1 50 534 Tm (Why this matters:) Tj
+1 0 0 1 50 518 Tm (- middleware\('auth'\) means only logged-in users can access student pages.) Tj
+1 0 0 1 50 502 Tm (- Route::resource\(...\) automatically creates CRUD routes:) Tj
+1 0 0 1 50 486 Tm (  index, create, store, show, edit, update, destroy.) Tj
+1 0 0 1 50 470 Tm () Tj
+1 0 0 1 50 454 Tm (This is the clearest line showing how Laravel wires URLs to controller actions.) Tj
+1 0 0 1 50 438 Tm () Tj
+1 0 0 1 50 422 Tm (2. Controller: where request logic lives) Tj
+1 0 0 1 50 406 Tm () Tj
+1 0 0 1 50 390 Tm (Look at app/Http/Controllers/StudentController.php lines 12, 36, and 66.) Tj
+1 0 0 1 50 374 Tm () Tj
+1 0 0 1 50 358 Tm (public function index\(\): View) Tj
+1 0 0 1 50 342 Tm ({) Tj
+1 0 0 1 50 326 Tm (    $students = Student::all\(\);) Tj
+1 0 0 1 50 310 Tm (    return view\('students.index', compact\('students'\)\);) Tj
+1 0 0 1 50 294 Tm (}) Tj
+1 0 0 1 50 278 Tm () Tj
+1 0 0 1 50 262 Tm (This one method teaches a lot:) Tj
+1 0 0 1 50 246 Tm (- Student::all\(\) asks the model for all student records.) Tj
+1 0 0 1 50 230 Tm (- return view\(...\) sends that data to a Blade template.) Tj
+1 0 0 1 50 214 Tm (- : View is the return type, showing what kind of response this method gives back.) Tj
+1 0 0 1 50 198 Tm () Tj
+1 0 0 1 50 182 Tm (That is the core MVC relationship:) Tj
+1 0 0 1 50 166 Tm (- Controller gets data from Model) Tj
+1 0 0 1 50 150 Tm (- Controller sends data to View) Tj
+1 0 0 1 50 134 Tm () Tj
+1 0 0 1 50 118 Tm (Another key section is validation and saving in StudentController.php line 39:) Tj
+1 0 0 1 50 102 Tm () Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Length 2154 >>
+stream
+BT
+/F1 12 Tf
+14 TL
+1 0 0 1 50 790 Tm ($data = $request->validate\([) Tj
+1 0 0 1 50 774 Tm (    'title'=> 'required|string|max:7',) Tj
+1 0 0 1 50 758 Tm (    'name' => 'required|string|max:255',) Tj
+1 0 0 1 50 742 Tm (    'surname' => 'required|string|max:255',) Tj
+1 0 0 1 50 726 Tm (    'cellphone' => 'required|string|max:20',) Tj
+1 0 0 1 50 710 Tm (    'idnumber' => 'required|string|max:20|unique:students',) Tj
+1 0 0 1 50 694 Tm (    'address' => 'required|string|max:500',) Tj
+1 0 0 1 50 678 Tm (]\);) Tj
+1 0 0 1 50 662 Tm () Tj
+1 0 0 1 50 646 Tm (This shows:) Tj
+1 0 0 1 50 630 Tm (- the browser sends a Request) Tj
+1 0 0 1 50 614 Tm (- Laravel validates input before saving) Tj
+1 0 0 1 50 598 Tm (- bad data is stopped early) Tj
+1 0 0 1 50 582 Tm () Tj
+1 0 0 1 50 566 Tm (Then StudentController.php lines 49 to 58:) Tj
+1 0 0 1 50 550 Tm () Tj
+1 0 0 1 50 534 Tm ($student = new Student\(\);) Tj
+1 0 0 1 50 518 Tm ($student->title = $data['title'];) Tj
+1 0 0 1 50 502 Tm ($student->name = $data['name'];) Tj
+1 0 0 1 50 486 Tm (...) Tj
+1 0 0 1 50 470 Tm ($student->save\(\);) Tj
+1 0 0 1 50 454 Tm () Tj
+1 0 0 1 50 438 Tm (This is the model writing to the database.) Tj
+1 0 0 1 50 422 Tm () Tj
+1 0 0 1 50 406 Tm (3. Model: the code version of a database table) Tj
+1 0 0 1 50 390 Tm () Tj
+1 0 0 1 50 374 Tm (Look at app/Models/Student.php lines 9 and 15.) Tj
+1 0 0 1 50 358 Tm () Tj
+1 0 0 1 50 342 Tm (class Student extends Model) Tj
+1 0 0 1 50 326 Tm ({) Tj
+1 0 0 1 50 310 Tm (    protected $fillable = [) Tj
+1 0 0 1 50 294 Tm (        'title',) Tj
+1 0 0 1 50 278 Tm (        'name',) Tj
+1 0 0 1 50 262 Tm (        'surname',) Tj
+1 0 0 1 50 246 Tm (        'cellphone',) Tj
+1 0 0 1 50 230 Tm (        'idnumber',) Tj
+1 0 0 1 50 214 Tm (        'address',) Tj
+1 0 0 1 50 198 Tm (    ];) Tj
+1 0 0 1 50 182 Tm (}) Tj
+1 0 0 1 50 166 Tm () Tj
+1 0 0 1 50 150 Tm (Why this matters:) Tj
+1 0 0 1 50 134 Tm (- Student extends Model means this class represents the students table.) Tj
+1 0 0 1 50 118 Tm (- $fillable lists which fields Laravel is allowed to mass assign.) Tj
+1 0 0 1 50 102 Tm (- This file is your bridge between PHP code and the database.) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Length 2252 >>
+stream
+BT
+/F1 12 Tf
+14 TL
+1 0 0 1 50 790 Tm () Tj
+1 0 0 1 50 774 Tm (4. Migration: where the table structure is defined) Tj
+1 0 0 1 50 758 Tm () Tj
+1 0 0 1 50 742 Tm (Look at database/migrations/2026_03_17_081843_create_students_table.php line 14.) Tj
+1 0 0 1 50 726 Tm () Tj
+1 0 0 1 50 710 Tm (Schema::create\('students', function \(Blueprint $table\) {) Tj
+1 0 0 1 50 694 Tm (    $table->id\(\);) Tj
+1 0 0 1 50 678 Tm (    $table->string\('title'\);) Tj
+1 0 0 1 50 662 Tm (    $table->string\('name'\);) Tj
+1 0 0 1 50 646 Tm (    $table->string\('surname'\);) Tj
+1 0 0 1 50 630 Tm (    $table->string\('cellphone'\);) Tj
+1 0 0 1 50 614 Tm (    $table->string\('idnumber'\);) Tj
+1 0 0 1 50 598 Tm (    $table->string\('address'\);) Tj
+1 0 0 1 50 582 Tm (    $table->timestamps\(\);) Tj
+1 0 0 1 50 566 Tm (}\);) Tj
+1 0 0 1 50 550 Tm () Tj
+1 0 0 1 50 534 Tm (This is fundamental because it defines the database structure.) Tj
+1 0 0 1 50 518 Tm (Correlation:) Tj
+1 0 0 1 50 502 Tm (- migration creates the table) Tj
+1 0 0 1 50 486 Tm (- model uses the table) Tj
+1 0 0 1 50 470 Tm (- controller saves/fetches from it) Tj
+1 0 0 1 50 454 Tm () Tj
+1 0 0 1 50 438 Tm (5. View: where data becomes HTML) Tj
+1 0 0 1 50 422 Tm () Tj
+1 0 0 1 50 406 Tm (Look at resources/views/students/index.blade.php line 18.) Tj
+1 0 0 1 50 390 Tm () Tj
+1 0 0 1 50 374 Tm (@foreach\($students as $student\)) Tj
+1 0 0 1 50 358 Tm (<tr>) Tj
+1 0 0 1 50 342 Tm (    <td>{{ $student->title }}</td>) Tj
+1 0 0 1 50 326 Tm (    <td>{{ $student->name }}</td>) Tj
+1 0 0 1 50 310 Tm (    <td>{{ $student->surname }}</td>) Tj
+1 0 0 1 50 294 Tm () Tj
+1 0 0 1 50 278 Tm (Why this matters:) Tj
+1 0 0 1 50 262 Tm (- $students came from the controller) Tj
+1 0 0 1 50 246 Tm (- Blade loops through each student) Tj
+1 0 0 1 50 230 Tm (- {{ }} safely prints values into HTML) Tj
+1 0 0 1 50 214 Tm () Tj
+1 0 0 1 50 198 Tm (This is the last step of the chain:) Tj
+1 0 0 1 50 182 Tm (- DB data -> model -> controller -> Blade view -> browser) Tj
+1 0 0 1 50 166 Tm () Tj
+1 0 0 1 50 150 Tm (6. Authentication: how access is controlled) Tj
+1 0 0 1 50 134 Tm () Tj
+1 0 0 1 50 118 Tm (Look at routes/auth.php line 14 and app/Http/Controllers/Auth/RegisteredUserController.php) Tj
+1 0 0 1 50 102 Tm (line 31.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Length 2794 >>
+stream
+BT
+/F1 12 Tf
+14 TL
+1 0 0 1 50 790 Tm () Tj
+1 0 0 1 50 774 Tm (Route::middleware\('guest'\)->group\(function \(\) {) Tj
+1 0 0 1 50 758 Tm (    Route::get\('register', [RegisteredUserController::class, 'create']\)->name\('register'\);) Tj
+1 0 0 1 50 742 Tm (    Route::post\('register', [RegisteredUserController::class, 'store']\);) Tj
+1 0 0 1 50 726 Tm (    Route::get\('login', [AuthenticatedSessionController::class, 'create']\)->name\('login'\);) Tj
+1 0 0 1 50 710 Tm (    Route::post\('login', [AuthenticatedSessionController::class, 'store']\);) Tj
+1 0 0 1 50 694 Tm (}\);) Tj
+1 0 0 1 50 678 Tm () Tj
+1 0 0 1 50 662 Tm (And:) Tj
+1 0 0 1 50 646 Tm () Tj
+1 0 0 1 50 630 Tm ($user = User::create\([) Tj
+1 0 0 1 50 614 Tm (    'name' => $request->name,) Tj
+1 0 0 1 50 598 Tm (    'email' => $request->email,) Tj
+1 0 0 1 50 582 Tm (    'password' => Hash::make\($request->password\),) Tj
+1 0 0 1 50 566 Tm (]\);) Tj
+1 0 0 1 50 550 Tm () Tj
+1 0 0 1 50 534 Tm (Auth::login\($user\);) Tj
+1 0 0 1 50 518 Tm () Tj
+1 0 0 1 50 502 Tm (This shows:) Tj
+1 0 0 1 50 486 Tm (- guest users can register/login) Tj
+1 0 0 1 50 470 Tm (- passwords are hashed before saving) Tj
+1 0 0 1 50 454 Tm (- the app logs the user in after registration) Tj
+1 0 0 1 50 438 Tm () Tj
+1 0 0 1 50 422 Tm (That connects directly to your supervisor's authentication/login/register note.) Tj
+1 0 0 1 50 406 Tm () Tj
+1 0 0 1 50 390 Tm (If you only memorize 6 ideas, memorize these:) Tj
+1 0 0 1 50 374 Tm (- routes/web.php line 21: Route::resource\(...\) = URL mapping) Tj
+1 0 0 1 50 358 Tm (- StudentController.php line 14: Student::all\(\) = read data) Tj
+1 0 0 1 50 342 Tm (- StudentController.php line 15: return view\(...\) = send data to page) Tj
+1 0 0 1 50 326 Tm (- StudentController.php line 39: $request->validate\(...\) = protect input) Tj
+1 0 0 1 50 310 Tm (- app/Models/Student.php line 9: extends Model = table representation) Tj
+1 0 0 1 50 294 Tm (- migration file line 14: Schema::create\(...\) = database blueprint) Tj
+1 0 0 1 50 278 Tm () Tj
+1 0 0 1 50 262 Tm (One important note: there are two lines in your controller that are worth revisiting later.) Tj
+1 0 0 1 50 246 Tm (- StudentController.php line 25: findOrFail\($student\) is incorrect because $student is) Tj
+1 0 0 1 50 230 Tm (already a model from route model binding.) Tj
+1 0 0 1 50 214 Tm (- StudentController.php line 74: unique:students in update\(\) will reject the current) Tj
+1 0 0 1 50 198 Tm (student's own idnumber unless you tell Laravel to ignore that record.) Tj
+1 0 0 1 50 182 Tm () Tj
+1 0 0 1 50 166 Tm (In one sentence:) Tj
+1 0 0 1 50 150 Tm () Tj
+1 0 0 1 50 134 Tm (Your app fundamentals are best understood as this chain:) Tj
+1 0 0 1 50 118 Tm () Tj
+1 0 0 1 50 102 Tm (route -> controller -> model -> database -> view -> browser) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Length 141 >>
+stream
+BT
+/F1 12 Tf
+14 TL
+1 0 0 1 50 790 Tm () Tj
+1 0 0 1 50 774 Tm (and authentication wraps around that chain to control who is allowed in.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Pages /Count 5 /Kids [8 0 R 9 0 R 10 0 R 11 0 R 12 0 R] >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+10 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+11 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+12 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+13 0 obj
+<< /Type /Catalog /Pages 7 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000002548 00000 n 
+0000004754 00000 n 
+0000007058 00000 n 
+0000009904 00000 n 
+0000010096 00000 n 
+0000010180 00000 n 
+0000010306 00000 n 
+0000010432 00000 n 
+0000010559 00000 n 
+0000010686 00000 n 
+0000010813 00000 n 
+trailer
+<< /Size 14 /Root 13 0 R >>
+startxref
+10863
+%%EOF
